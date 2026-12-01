@@ -35,19 +35,24 @@ exportMethods(plot)
 exportMethods(print)
 exportMethods(show)
 importFrom(DelayedArray,seed)
+importFrom(DelayedDataFrame,DelayedDataFrame)
 importFrom(HDF5Array,
   H5ADMatrix,
   H5SparseMatrix
+)
+importFrom(Rarr,
+  read_zarr_array,
+  zarr_overview
 )
 importFrom(Rcpp,evalCpp)
 importFrom(RcppParallel,RcppParallelLibs)
 importFrom(S4Vectors,wmsg)
 importFrom(SingleCellExperiment,SingleCellExperiment)
-importFrom(ZarrArray,ZarrSparseMatrix)
-importFrom(anndataR,
-  read_h5ad,
-  read_zarr
+importFrom(ZarrArray,
+  ZarrArray,
+  ZarrSparseMatrix
 )
+importFrom(anndataR,read_h5ad)
 importFrom(beachmat.hdf5,initializeCpp)
 importFrom(dplyr,
   arrange,
@@ -68,6 +73,7 @@ importFrom(methods,
   show,
   slot
 )
+importFrom(parallel,mclapply)
 importFrom(rhdf5filters,hdf5_plugin_path)
 importFrom(stats,
   rnorm,

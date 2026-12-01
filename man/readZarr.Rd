@@ -4,7 +4,7 @@
 \alias{readZarr}
 \title{Read Zarr as SingleCellExperiment}
 \usage{
-readZarr(file, target = "X", ondisk = TRUE, verbose = FALSE)
+readZarr(file, target = "X", ondisk = TRUE, verbose = FALSE, ncores = 1)
 }
 \arguments{
 \item{file}{Zarr file}
@@ -14,6 +14,8 @@ readZarr(file, target = "X", ondisk = TRUE, verbose = FALSE)
 \item{ondisk}{if \code{TRUE} (default), only stream count data into memory when needed.  If \code{FALSE}, read count data into memory now as a \code{sparseMatrix}}
 
 \item{verbose}{print messages}
+
+\item{ncores}{number of cores to use for reading zarr files}
 }
 \value{
 \code{SingleCellExperiment}

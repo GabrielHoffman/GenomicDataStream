@@ -1,4 +1,8 @@
 
+# GenomicDataStream 0.99.8
+ - Nov 30, 2026
+ - `readZarr()` keeps data on disk instead of loading `obs` and `var` into memory
+
 # GenomicDataStream 0.99.7
  - Oct 30, 2026
  - add zarr support

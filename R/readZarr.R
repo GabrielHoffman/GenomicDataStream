@@ -8,6 +8,7 @@
 #' @param file Zarr file 
 #' @param target (default: \code{"X"}) name of the matrix to read 
 #' @param ondisk if \code{TRUE} (default), only stream count data into memory when needed.  If \code{FALSE}, read count data into memory now as a \code{sparseMatrix}
+#' @param ncores number of cores to use for reading zarr files
 #' @param verbose print messages
 #' 
 #' @return \code{SingleCellExperiment}
@@ -31,9 +32,8 @@
 #' sce
 # 
 #' @importFrom ZarrArray ZarrSparseMatrix
-#' @importFrom anndataR read_zarr
 #' @export
-readZarr <- function(file, target="X", ondisk = TRUE, verbose=FALSE){
+readZarr <- function(file, target="X", ondisk = TRUE, verbose=FALSE, ncores=1){
 
   if( ! file.exists(file) ){
     txt <- paste("File does not exist:", file)
@@ -73,28 +73,47 @@ readZarr <- function(file, target="X", ondisk = TRUE, verbose=FALSE){
   }
 
   # Read Zarr, file-backed until data access 
-  ad <- read_zarr(file, "ZarrAnnData")
+  # ad <- read_zarr(file, "ZarrAnnData")
 
   if( verbose ){
     message("  Reading colData (/obs)...")
   }
-  colData <- data.frame(ad$obs)
+  # colData <- data.frame(ad$obs)
+  colData <- read_zarr_vars(file, "obs", ncores=ncores)
+
+  if( "_index" %in% names(colData) ){
+    id <- "_index"
+  }else{
+    id <- "barcode"
+  }
+
+  cn <- colData[[id]]
+  keep <- setdiff(names(colData), id)
+  colData <- DelayedDataFrame(colData[keep])
+  rownames(colData) <- cn
 
   if( verbose ){
     message("  Reading rowData (/var)...")
   }
-  rowData <- data.frame(ad$var)
+  # rowData <- data.frame(ad$var)
+  rowData <- read_zarr_vars(file, "var", ncores=ncores)
+  rn <- rowData[["_index"]]
+  keep <- setdiff(names(rowData), "_index")
+  rowData <- DelayedDataFrame(rowData[keep])
+  rownames(rowData) <- rn
+
+  md <- read_zarr_vars(file, "uns", ncores=ncores)
+  rd <- read_zarr_vars(file, "obsm", ncores=ncores)
 
   dimnames(counts) <- list(rownames(rowData), rownames(colData))
 
   # Wrap as a SingleCellExperiment
   # only X is file-backed
-  sce <- SingleCellExperiment(
+  SingleCellExperiment(
     assays = list(counts = counts),
     colData = colData,
     rowData = rowData,
-    metadata = ad$uns)
-
-  sce
+    reducedDims = rd,
+    metadata = md)
 }
 
