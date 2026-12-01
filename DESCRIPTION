@@ -51,7 +51,8 @@ LinkingTo:
   BH (>= 1.87.0),
   vcfppR (>= 0.8.1)
 Remotes:
-    Bioconductor/ZarrArray
+    Bioconductor/ZarrArray,
+    GabrielHoffman/beachmat.zarr
 biocViews:
   DataImport,
   Infrastructure
