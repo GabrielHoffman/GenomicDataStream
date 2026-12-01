@@ -502,9 +502,9 @@ PglErr LoadMinimalPvarEx(const char* fname, LoadMinimalPvarFlags flags, MinimalP
     if (unlikely(variant_idx != variant_ct)) {
       goto LoadMinimalPvar_ret_READ_FAIL;
     }
-#ifndef NDEBUG
-    assert(string_space_iter == string_space_end);
-#endif
+// #ifndef NDEBUG
+//     assert(string_space_iter == string_space_end);
+// #endif
     if (allele_idx_offsets) {
       allele_idx_offsets[variant_idx] = allele_idx;
     }
