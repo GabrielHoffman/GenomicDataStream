@@ -19,16 +19,16 @@ dashSVD(x, k, p = 3, s = 20, rand = 1, byrow = FALSE, verbose = FALSE)
 
 - k:
 
-  specifies the target rank of the low-rank decomposition. \\k\\ should
-  satisfy \\k \<\< min(m,n)\\.
+  specifies the target rank of the low-rank decomposition. \\(k\\)
+  should satisfy \\(k \<\< min(m,n)\\).
 
 - p:
 
-  number of additional power iterations (by default \\p=7\\).
+  number of additional power iterations (by default \\(p=7\\)).
 
 - s:
 
-  oversampling parameter (by default \\s=20\\).
+  oversampling parameter (by default \\(s=20\\)).
 
 - rand:
 

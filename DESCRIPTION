@@ -24,6 +24,7 @@ Depends:
 Imports: 
   Rcpp, 
   beachmat.hdf5,
+  beachmat.zarr,
   DelayedArray,
   RcppParallel,
   HDF5Array,
@@ -49,6 +50,8 @@ LinkingTo:
   assorthead,  
   BH (>= 1.87.0),
   vcfppR (>= 0.8.1)
+Remotes:
+    Bioconductor/ZarrArray
 biocViews:
   DataImport,
   Infrastructure

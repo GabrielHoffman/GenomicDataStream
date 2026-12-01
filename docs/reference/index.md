@@ -15,10 +15,12 @@
 - [`setRegion()`](http://gabrielhoffman.github.io/GenomicDataStream/reference/setRegion.md)
   : Set regions of GenomicDataStream
 
-## Read H5AD file
+## Read single cell H5AD and Zarr files
 
 - [`readH5AD()`](http://gabrielhoffman.github.io/GenomicDataStream/reference/readH5AD.md)
   : Read H5AD as SingleCellExperiment
+- [`readZarr()`](http://gabrielhoffman.github.io/GenomicDataStream/reference/readZarr.md)
+  : Read Zarr as SingleCellExperiment
 
 ## Out-of-core SVD
 

@@ -54,6 +54,7 @@ importFrom(ZarrArray,
 )
 importFrom(anndataR,read_h5ad)
 importFrom(beachmat.hdf5,initializeCpp)
+importFrom(beachmat.zarr,initializeCpp)
 importFrom(dplyr,
   arrange,
   group_by,

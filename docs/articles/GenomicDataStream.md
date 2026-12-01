@@ -17,64 +17,60 @@ responses in
 
 ##### Read genotype data into R
 
-``` r
-
-library(GenomicDataStream)
-library(GenomicDataStreamRegression) 
-
-# VCF file
-file <- system.file("extdata", "test.vcf.gz", package = "GenomicDataStream")
-
-# initialize 
-gds = GenomicDataStream(file, "DS", chunkSize=5, initialize=TRUE)
-
-n = 60
-y = rnorm(n)
-names(y) = paste0("I", seq(n))
-design = model.matrix(~1, data.frame(y))
-
-# loop until break
-while( 1 ){
-
-  # get data chunk
-  # data$X matrix with features as columns
-  # data$info information about each feature as rows
-  dat = getNextChunk(gds)
-
-  # check if end of stream 
-  if( atEndOfStream(gds) ) break
-
-  # do analysis on this chunk of data
-  # from GenomicDataStreamRegression
-  fit = lmFitFeatures(y, design, dat$X)
-}
-```
+\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`GenomicDataStream`](https://github.com/GabrielHoffman/GenomicDataStream)`)`\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`GenomicDataStreamRegression`](https://github.com/GabrielHoffman/GenomicDataStreamRegression)`)`` `\
+\
+`# VCF file`\
+`file`` ``<-`` `[`system.file`](https://rdrr.io/r/base/system.file.html)`(``"extdata"``, ``"test.vcf.gz"``, package ``=`` ``"GenomicDataStream"``)`\
+\
+`# initialize `\
+`gds`` ``=`` `[`GenomicDataStream`](http://gabrielhoffman.github.io/GenomicDataStream/reference/GenomicDataStream.md)`(``file``, ``"DS"``, chunkSize``=``5``, initialize``=``TRUE``)`\
+\
+`n`` ``=`` ``60`\
+`y`` ``=`` `[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``n``)`\
+[`names`](https://rdrr.io/r/base/names.html)`(``y``)`` ``=`` `[`paste0`](https://rdrr.io/r/base/paste.html)`(``"I"``, `[`seq`](https://rdrr.io/r/base/seq.html)`(``n``)``)`\
+`design`` ``=`` `[`model.matrix`](https://rdrr.io/r/stats/model.matrix.html)`(``~``1``, `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(``y``)``)`\
+\
+`# loop until break`\
+`while``(`` ``1`` ``)``{`\
+\
+`  ``# get data chunk`\
+`  ``# data$X matrix with features as columns`\
+`  ``# data$info information about each feature as rows`\
+`  ``dat`` ``=`` `[`getNextChunk`](http://gabrielhoffman.github.io/GenomicDataStream/reference/getNextChunk.md)`(``gds``)`\
+\
+`  ``# check if end of stream `\
+`  ``if``(`` `[`atEndOfStream`](http://gabrielhoffman.github.io/GenomicDataStream/reference/atEndOfStream.md)`(``gds``)`` ``)`` ``break`\
+\
+`  ``# do analysis on this chunk of data`\
+`  ``# from GenomicDataStreamRegression`\
+`  ``fit`` ``=`` ``lmFitFeatures``(``y``, ``design``, ``dat``$``X``)`\
+`}`
 
 ##### Use R to run analysis at C++ level
 
-``` r
-
-library(GenomicDataStream)
-library(GenomicDataStreamRegression) 
-
-# VCF file
-file <- system.file("extdata", "test.vcf.gz", package = "GenomicDataStream")
-
-# create object, but don't read yet 
-# Read DS field storing dosage
-gds = GenomicDataStream(file, "DS", chunkSize=5)
-
-n = 60
-y = rnorm(n)
-names(y) = paste0("I", seq(n))
-design = model.matrix(~1, data.frame(y))
-
-# regression of y ~ design + X[,j]
-#   where X[,j] is the jth variant in the GenomicDataStream
-# data in GenomicDataStream is only accessed at C++ level 
-# from GenomicDataStreamRegression
-fit = lmFitFeatures(y, design, gds)
-```
+\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`GenomicDataStream`](https://github.com/GabrielHoffman/GenomicDataStream)`)`\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`GenomicDataStreamRegression`](https://github.com/GabrielHoffman/GenomicDataStreamRegression)`)`` `\
+\
+`# VCF file`\
+`file`` ``<-`` `[`system.file`](https://rdrr.io/r/base/system.file.html)`(``"extdata"``, ``"test.vcf.gz"``, package ``=`` ``"GenomicDataStream"``)`\
+\
+`# create object, but don't read yet `\
+`# Read DS field storing dosage`\
+`gds`` ``=`` `[`GenomicDataStream`](http://gabrielhoffman.github.io/GenomicDataStream/reference/GenomicDataStream.md)`(``file``, ``"DS"``, chunkSize``=``5``)`\
+\
+`n`` ``=`` ``60`\
+`y`` ``=`` `[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``n``)`\
+[`names`](https://rdrr.io/r/base/names.html)`(``y``)`` ``=`` `[`paste0`](https://rdrr.io/r/base/paste.html)`(``"I"``, `[`seq`](https://rdrr.io/r/base/seq.html)`(``n``)``)`\
+`design`` ``=`` `[`model.matrix`](https://rdrr.io/r/stats/model.matrix.html)`(``~``1``, `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(``y``)``)`\
+\
+`# regression of y ~ design + X[,j]`\
+`#   where X[,j] is the jth variant in the GenomicDataStream`\
+`# data in GenomicDataStream is only accessed at C++ level `\
+`# from GenomicDataStreamRegression`\
+`fit`` ``=`` ``lmFitFeatures``(``y``, ``design``, ``gds``)`
 
 #### Example code with C++17
 
@@ -161,12 +157,12 @@ converter `double` array to a sparse matrix.
 
 ## Session info
 
-    ## R version 4.5.1 (2025-06-13)
+    ## R version 4.6.1 (2026-06-24)
     ## Platform: aarch64-apple-darwin23.6.0
     ## Running under: macOS Sonoma 14.7.1
     ## 
     ## Matrix products: default
-    ## BLAS/LAPACK: /opt/homebrew/Cellar/openblas/0.3.30/lib/libopenblasp-r0.3.30.dylib;  LAPACK version 3.12.0
+    ## BLAS/LAPACK: /opt/homebrew/Cellar/openblas/0.3.34/lib/libopenblasp-r0.3.34.dylib;  LAPACK version 3.12.0
     ## 
     ## locale:
     ## [1] en_US.UTF-8/en_US.UTF-8/en_US.UTF-8/C/en_US.UTF-8/en_US.UTF-8
@@ -178,11 +174,11 @@ converter `double` array to a sparse matrix.
     ## [1] stats     graphics  grDevices utils     datasets  methods   base     
     ## 
     ## loaded via a namespace (and not attached):
-    ##  [1] digest_0.6.39     desc_1.4.3        R6_2.6.1          fastmap_1.2.0     xfun_0.55        
-    ##  [6] cachem_1.1.0      knitr_1.51        htmltools_0.5.9   rmarkdown_2.30    lifecycle_1.0.4  
-    ## [11] cli_3.6.5         sass_0.4.10       pkgdown_2.2.0     textshaping_1.0.4 jquerylib_0.1.4  
-    ## [16] systemfonts_1.3.1 compiler_4.5.1    tools_4.5.1       ragg_1.5.0        bslib_0.9.0      
-    ## [21] evaluate_1.0.5    yaml_2.3.12       otel_0.2.0        jsonlite_2.0.0    rlang_1.1.6      
-    ## [26] fs_1.6.6          htmlwidgets_1.6.4
+    ##  [1] digest_0.6.39     desc_1.4.3        R6_2.6.1          fastmap_1.2.0     xfun_0.62        
+    ##  [6] cachem_1.1.0      knitr_1.52        htmltools_0.5.9   rmarkdown_2.32    lifecycle_1.0.5  
+    ## [11] cli_3.6.6         sass_0.5.0        pkgdown_2.2.1     textshaping_1.1.0 jquerylib_0.1.4  
+    ## [16] systemfonts_1.3.4 compiler_4.6.1    tools_4.6.1       ragg_1.5.2        bslib_0.12.0     
+    ## [21] evaluate_1.0.5    yaml_2.3.12       otel_0.3.0        jsonlite_2.0.0    rlang_1.3.0      
+    ## [26] fs_2.1.0          htmlwidgets_1.6.4
 
 \<\>

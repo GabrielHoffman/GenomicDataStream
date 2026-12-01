@@ -3,7 +3,7 @@
 
 #' Read Zarr as SingleCellExperiment
 #'
-#' Read Zarr as SingleCellExperiment where counts is a file-backed DelayedArray
+#' Read Zarr as SingleCellExperiment where counts and other fields are file-backed
 #' 
 #' @param file Zarr file 
 #' @param target (default: \code{"X"}) name of the matrix to read 
@@ -32,6 +32,7 @@
 #' sce
 # 
 #' @importFrom ZarrArray ZarrSparseMatrix
+#' @importFrom beachmat.zarr initializeCpp
 #' @export
 readZarr <- function(file, target="X", ondisk = TRUE, verbose=FALSE, ncores=1){
 

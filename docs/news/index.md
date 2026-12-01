@@ -1,5 +1,33 @@
 # Changelog
 
+## GenomicDataStream 0.99.8
+
+- Nov 30, 2026
+- [`readZarr()`](http://gabrielhoffman.github.io/GenomicDataStream/reference/readZarr.md)
+  keeps data on disk instead of loading `obs` and `var` into memory
+
+## GenomicDataStream 0.99.7
+
+- Oct 30, 2026
+- add zarr support
+- large zarr’s require ZarrArray \>= 1.1.8
+
+## GenomicDataStream 0.99.6
+
+- Sept 15, 2026
+- update `configure.ac`
+
+## GenomicDataStream 0.99.3
+
+- Sept 10, 2026
+- remove compute_scale.cpp to pass BioC tests
+
+## GenomicDataStream 0.99.2
+
+- Sept 10, 2026
+- reduce max file size by splitting `sqlite3.c`
+- namespace changes to pass Bioc checks
+
 ## GenomicDataStream 0.99.1
 
 - July 8, 2026

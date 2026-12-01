@@ -76,8 +76,8 @@ PCAstream(
 - k:
 
   integer;\
-  specifies the target rank of the low-rank decomposition. \\k\\ should
-  satisfy \\k \<\< min(m,n)\\.
+  specifies the target rank of the low-rank decomposition. \\(k\\)
+  should satisfy \\(k \<\< min(m,n)\\).
 
 - ...:
 
@@ -86,28 +86,28 @@ PCAstream(
 - p:
 
   integer, optional;\
-  number of additional power iterations (by default \\p=7\\).
+  number of additional power iterations (by default \\(p=7\\)).
 
 - s:
 
   integer, optional;\
-  oversampling parameter (by default \\s=20\\).
+  oversampling parameter (by default \\(s=20\\)).
 
 - B:
 
   integer, optional;\
-  number of windows (by default \\B=64\\).
+  number of windows (by default \\(B=64\\)).
 
 - threads:
 
   integer, optional;\
-  number of threads (by default \\threads=4\\) to read data
+  number of threads (by default \\(threads=4\\)) to read data
 
 - threads2:
 
   integer, optional;\
-  number of threads (by default \\threads=4\\), used for linear algebra
-  opertions
+  number of threads (by default \\(threads=4\\)), used for linear
+  algebra opertions
 
 - scaleAndCenter:
 
@@ -140,17 +140,19 @@ PCAstream(
 - d:
 
   array_like;\
-  singular values; vector of length \\(k)\\.
+  singular values; vector of length \\((k)\\).
 
 - u:
 
   array_like;\
-  left singular vectors; \\(m, k)\\ or \\(m, nu)\\ dimensional array.
+  left singular vectors; \\((m, k)\\) or \\((m, nu)\\) dimensional
+  array.
 
 - v:
 
   array_like;\
-  right singular vectors; \\(n, k)\\ or \\(n, nv)\\ dimensional array.\
+  right singular vectors; \\((n, k)\\) or \\((n, nv)\\) dimensional
+  array.\
 
 ## Details
 

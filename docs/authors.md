@@ -13,13 +13,14 @@ Source:
 [`DESCRIPTION`](https://github.com/GabrielHoffman/GenomicDataStream/blob/HEAD/DESCRIPTION)
 
 Hoffman G, Li Z (2026). *GenomicDataStream: Read Genomic Data Files
-(VCF, BCF, BGEN, PGEN, BED, H5AD) into R/Rcpp in Chunks*. R package
-version 0.99.1, <https://github.com/GabrielHoffman/GenomicDataStream>.
+(VCF, BCF, BGEN, PGEN, BED, H5AD, Zarr) into R/Rcpp in Chunks*. R
+package version 0.99.8,
+<https://github.com/GabrielHoffman/GenomicDataStream>.
 
-    @Manual{,
-      title = {GenomicDataStream: Read Genomic Data Files (VCF, BCF, BGEN, PGEN, BED, H5AD) into R/Rcpp in Chunks},
-      author = {Gabriel Hoffman and Zilong Li},
-      year = {2026},
-      note = {R package version 0.99.1},
-      url = {https://github.com/GabrielHoffman/GenomicDataStream},
-    }
+@Manual{,\
+  title = {GenomicDataStream: Read Genomic Data Files (VCF, BCF, BGEN, PGEN, BED, H5AD, Zarr) into R/Rcpp in Chunks},\
+  author = {Gabriel Hoffman and Zilong Li},\
+  year = {2026},\
+  note = {R package version 0.99.8},\
+  url = {https://github.com/GabrielHoffman/GenomicDataStream},\
+}

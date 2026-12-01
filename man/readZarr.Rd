@@ -21,7 +21,7 @@ readZarr(file, target = "X", ondisk = TRUE, verbose = FALSE, ncores = 1)
 \code{SingleCellExperiment}
 }
 \description{
-Read Zarr as SingleCellExperiment where counts is a file-backed DelayedArray
+Read Zarr as SingleCellExperiment where counts and other fields are file-backed
 }
 \examples{
 # read zip'ed zarr to zarr

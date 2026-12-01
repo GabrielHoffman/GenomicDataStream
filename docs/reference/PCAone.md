@@ -44,8 +44,8 @@ PCAone(
 - k:
 
   integer;\
-  specifies the target rank of the low-rank decomposition. \\k\\ should
-  satisfy \\k \<\< min(m,n)\\.
+  specifies the target rank of the low-rank decomposition. \\(k\\)
+  should satisfy \\(k \<\< min(m,n)\\).
 
 - ...:
 
@@ -54,28 +54,28 @@ PCAone(
 - p:
 
   integer, optional;\
-  number of additional power iterations (by default \\p=7\\).
+  number of additional power iterations (by default \\(p=7\\)).
 
 - s:
 
   integer, optional;\
-  oversampling parameter (by default \\s=20\\).
+  oversampling parameter (by default \\(s=20\\)).
 
 - B:
 
   integer, optional;\
-  number of windows (by default \\B=64\\).
+  number of windows (by default \\(B=64\\)).
 
 - threads:
 
   integer, optional;\
-  number of threads (by default \\threads=4\\) to read data
+  number of threads (by default \\(threads=4\\)) to read data
 
 - threads2:
 
   integer, optional;\
-  number of threads (by default \\threads=4\\), used for linear algebra
-  opertions
+  number of threads (by default \\(threads=4\\)), used for linear
+  algebra operations
 
 - scaleAndCenter:
 
@@ -100,17 +100,19 @@ PCAone(
 - d:
 
   array_like;\
-  singular values; vector of length \\(k)\\.
+  singular values; vector of length \\((k)\\).
 
 - u:
 
   array_like;\
-  left singular vectors; \\(m, k)\\ or \\(m, nu)\\ dimensional array.
+  left singular vectors; \\((m, k)\\) or \\((m, nu)\\) dimensional
+  array.
 
 - v:
 
   array_like;\
-  right singular vectors; \\(n, k)\\ or \\(n, nv)\\ dimensional array.\
+  right singular vectors; \\((n, k)\\) or \\((n, nv)\\) dimensional
+  array.\
 
 ## Details
 
@@ -124,7 +126,7 @@ of all eigen values equals the number of features (i.e `sum(d^2) = p`).
 Computational time is spent on two steps:
 
 1\) Reading data from disk and and processing data. Multiple chunks can
-be read and processed in parallel. This is conrolled by setting
+be read and processed in parallel. This is controlled by setting
 `threads`
 
 2\) Updating PCA with current data chunk. Only one chunk can be
