@@ -1,4 +1,8 @@
 
+# GenomicDataStream 0.99.9
+ - Dec 8, 2026
+ - handle zarr file when `rowData` is empty
+
 # GenomicDataStream 0.99.8
  - Nov 30, 2026
  - `readZarr()` keeps data on disk instead of loading `obs` and `var` into memory

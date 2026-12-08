@@ -88,7 +88,7 @@ readZarr <- function(file, target="X", ondisk = TRUE, verbose=FALSE, ncores=1){
     id <- "barcode"
   }
 
-  cn <- colData[[id]]
+  cn <- as.character(colData[[id]])
   keep <- setdiff(names(colData), id)
   colData <- DelayedDataFrame(colData[keep])
   rownames(colData) <- cn
@@ -98,15 +98,20 @@ readZarr <- function(file, target="X", ondisk = TRUE, verbose=FALSE, ncores=1){
   }
   # rowData <- data.frame(ad$var)
   rowData <- read_zarr_vars(file, "var", ncores=ncores)
-  rn <- rowData[["_index"]]
+  rn <- as.character(rowData[["_index"]])
   keep <- setdiff(names(rowData), "_index")
-  rowData <- DelayedDataFrame(rowData[keep])
-  rownames(rowData) <- rn
+  if( length(keep) > 0){
+    rowData <- DelayedDataFrame(rowData[keep])
+    rownames(rowData) <- rn
+  }else{
+    rowData <- NULL
+  }
 
   md <- read_zarr_vars(file, "uns", ncores=ncores)
   rd <- read_zarr_vars(file, "obsm", ncores=ncores)
 
-  dimnames(counts) <- list(rownames(rowData), rownames(colData))
+  # set row and col names
+  dimnames(counts) <- list(rn, cn)
 
   # Wrap as a SingleCellExperiment
   # only X is file-backed
