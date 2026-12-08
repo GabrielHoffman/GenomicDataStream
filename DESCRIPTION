@@ -13,6 +13,7 @@ Suggests:
   RUnit, 
   muscat,
   VariantAnnotation,
+  pgenlibr,
   knitr,
   rmarkdown,
   testthat
