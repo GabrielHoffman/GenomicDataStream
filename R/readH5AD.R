@@ -45,7 +45,7 @@ isFeatureMajor <- function(x){
 #' @importFrom SingleCellExperiment SingleCellExperiment
 #' @importFrom rhdf5filters hdf5_plugin_path
 #' @importFrom withr with_envvar
-#' @importFrom beachmat.hdf5 initializeCpp
+#' @importFrom beachmat initializeCpp
 #' @export
 readH5AD <- function(file, layer=NULL, ondisk = TRUE, verbose=FALSE, raw=FALSE){
 

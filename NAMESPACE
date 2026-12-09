@@ -53,7 +53,7 @@ importFrom(ZarrArray,
   ZarrSparseMatrix
 )
 importFrom(anndataR,read_h5ad)
-importFrom(beachmat.hdf5,initializeCpp)
+importFrom(beachmat,initializeCpp)
 importFrom(beachmat.zarr,initializeCpp)
 importFrom(dplyr,
   arrange,

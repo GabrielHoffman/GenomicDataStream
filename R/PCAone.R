@@ -82,7 +82,6 @@
 #' par(pty="s")
 #' plot(res)
 #' 
-#' @importFrom beachmat.hdf5 initializeCpp
 #' @export
 setGeneric(
   "PCAone",

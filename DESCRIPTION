@@ -24,7 +24,7 @@ Depends:
   utils
 Imports: 
   Rcpp, 
-  beachmat.hdf5,
+  beachmat,
   beachmat.zarr,
   DelayedArray,
   RcppParallel,
